@@ -1,0 +1,249 @@
+/* General Styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    background-color: #282828; /* Dark background */
+    color: #f0f0f0; /* Light text */
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e1e1e; /* Even darker for navbar */
+    padding: 15px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    color: #4CAF50; /* LeetCode green */
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-right: 30px;
+}
+
+.main-nav {
+    display: flex;
+}
+
+.nav-item {
+    color: #f0f0f0;
+    text-decoration: none;
+    padding: 8px 15px;
+    margin: 0 5px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-item:hover {
+    background-color: #333;
+}
+
+.sign-in-btn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.sign-in-btn:hover {
+    background-color: #45a049;
+}
+
+/* Tabs Container */
+.tabs-container {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+}
+
+.tab-header {
+    display: flex;
+    background-color: #1e1e1e;
+    border-radius: 8px;
+    padding: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tab-button {
+    flex: 1;
+    background-color: transparent;
+    border: none;
+    color: #f0f0f0;
+    padding: 12px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.tab-button:hover {
+    background-color: #333;
+}
+
+.tab-button.active {
+    background-color: #4CAF50;
+    color: white;
+    font-weight: bold;
+}
+
+.tab-content-container {
+    background-color: #1e1e1e;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+.tab-pane h2 {
+    color: #4CAF50;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.tab-pane h3 {
+    color: #f0f0f0;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.tab-pane p, .tab-pane ul {
+    color: #ccc;
+}
+
+.tab-pane pre {
+    background-color: #333;
+    padding: 15px;
+    border-radius: 5px;
+    overflow-x: auto;
+    color: #e0e0e0;
+}
+
+.tab-pane code {
+    font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+    font-size: 14px;
+}
+
+.tab-pane ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.tab-pane ul li {
+    background-color: #333;
+    margin-bottom: 8px;
+    padding: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tab-pane textarea {
+    width: 100%;
+    min-height: 150px;
+    background-color: #333;
+    color: #e0e0e0;
+    border: 1px solid #555;
+    border-radius: 5px;
+    padding: 10px;
+    font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+    font-size: 14px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+.tab-pane button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.tab-pane button:hover {
+    background-color: #45a049;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navbar-left {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+    }
+
+    .main-nav {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .nav-item {
+        width: 100%;
+        text-align: left;
+        margin: 5px 0;
+    }
+
+    .navbar-right {
+        margin-top: 15px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .sign-in-btn {
+        width: 100%;
+    }
+
+    .tab-header {
+        flex-wrap: wrap;
+    }
+
+    .tab-button {
+        flex-basis: 50%; /* Two buttons per row */
+        margin-bottom: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tab-button {
+        flex-basis: 100%; /* One button per row */
+    }
+}

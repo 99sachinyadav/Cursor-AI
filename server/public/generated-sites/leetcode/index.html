@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-left">
+            <a href="#" class="logo">LeetCode</a>
+            <nav class="main-nav">
+                <a href="#" class="nav-item">Explore</a>
+                <a href="#" class="nav-item">Problems</a>
+                <a href="#" class="nav-item">Contest</a>
+                <a href="#" class="nav-item">Discuss</a>
+            </nav>
+        </div>
+        <div class="navbar-right">
+            <button class="sign-in-btn">Sign In</button>
+        </div>
+    </header>
+
+    <div class="tabs-container">
+        <div class="tab-header">
+            <button class="tab-button active" data-tab="description">Description</button>
+            <button class="tab-button" data-tab="solution">Solution</button>
+            <button class="tab-button" data-tab="submissions">Submissions</button>
+            <button class="tab-button" data-tab="testcases">Test Cases</button>
+        </div>
+        <div class="tab-content-container">
+            <div id="description" class="tab-pane active">
+                <h2>Problem Title</h2>
+                <p>This is the problem description. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                <h3>Example 1:</h3>
+                <pre>
+Input: nums = [2,7,11,15], target = 9
+Output: [0,1]
+Explanation: Because nums[0] + nums[1] == 9, we return [0, 1].
+                </pre>
+            </div>
+            <div id="solution" class="tab-pane">
+                <h2>Solution</h2>
+                <p>Here you would find the solution to the problem. This could include code examples in various languages, explanations, and complexity analysis.</p>
+                <pre><code>
+function twoSum(nums, target) {
+    // Solution code here
+    let map = new Map();
+    for (let i = 0; i < nums.length; i++) {
+        let complement = target - nums[i];
+        if (map.has(complement)) {
+            return [map.get(complement), i];
+        }
+        map.set(nums[i], i);
+    }
+}
+                </code></pre>
+            </div>
+            <div id="submissions" class="tab-pane">
+                <h2>Submissions</h2>
+                <p>This section would display your previous submissions for this problem.</p>
+                <ul>
+                    <li>Submission 1: Accepted (20ms, 12MB)</li>
+                    <li>Submission 2: Wrong Answer (Test Case 5)</li>
+                    <li>Submission 3: Time Limit Exceeded</li>
+                </ul>
+            </div>
+            <div id="testcases" class="tab-pane">
+                <h2>Test Cases</h2>
+                <p>Here you can add custom test cases to test your solution.</p>
+                <textarea rows="10" cols="50">
+[2,7,11,15]
+9
+                </textarea>
+                <button>Run Test</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
