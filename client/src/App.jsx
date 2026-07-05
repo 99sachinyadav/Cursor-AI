@@ -23,6 +23,8 @@ function App() {
   const [view, setView] = useState('preview');
   const [device, setDevice] = useState('desktop');
   const [isGenerating, setIsGenerating] = useState(false);
+
+  const API_BASE_URL = import.meta.env.VITE_API_URL || '';
   const [history, setHistory] = useState([]);
   const [currentSiteUrl, setCurrentSiteUrl] = useState('');
   const [projectCode, setProjectCode] = useState(null);
@@ -52,7 +54,7 @@ function App() {
 
   const fetchHistory = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/history');
+      const response = await axios.get(`${API_BASE_URL}/api/history`);
       setHistory(response.data);
       if (response.data.length > 0 && !currentSiteUrl) {
         setCurrentSiteUrl(response.data[0].url);
@@ -65,7 +67,7 @@ function App() {
   const fetchProjectCode = async (projectId) => {
     setIsLoadingCode(true);
     try {
-      const response = await axios.get(`http://localhost:5000/api/code/${projectId}`);
+      const response = await axios.get(`${API_BASE_URL}/api/code/${projectId}`);
       if (response.data.success) {
         setProjectCode(response.data.files);
         // Set first file as active
@@ -97,7 +99,7 @@ function App() {
     setProjectName(''); // Reset for next project
 
     try {
-      const response = await axios.post('http://localhost:5000/api/generate', {
+      const response = await axios.post(`${API_BASE_URL}/api/generate`, {
         prompt: userPrompt,
         projectName: userProjectName
       });
@@ -259,7 +261,7 @@ function App() {
                   </div>
                 </div>
                 <iframe 
-                  src={currentSiteUrl} 
+                  src={`${API_BASE_URL}${currentSiteUrl}`} 
                   title="Preview"
                   className="preview-iframe"
                 />

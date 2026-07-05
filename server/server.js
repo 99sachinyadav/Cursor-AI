@@ -48,7 +48,7 @@ app.post('/api/generate', async (req, res) => {
             res.json({ 
                 success: true, 
                 projectName: finalProjectName,
-                url: `http://localhost:${PORT}/sites/${finalProjectName}/index.html` 
+                url: `/sites/${finalProjectName}/index.html` 
             });
         } else {
             res.status(500).json({ error: result.error });
@@ -80,7 +80,7 @@ app.get('/api/history', async (req, res) => {
                 return {
                     id: dir,
                     title: title,
-                    url: `http://localhost:${PORT}/sites/${dir}/index.html`,
+                    url: `/sites/${dir}/index.html`,
                     date: 'Generated'
                 };
             })
